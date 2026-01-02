@@ -1,0 +1,21 @@
+[tools]
+python = "3.12"
+
+[env]
+_.python.venv = { path = ".venv", create = true }
+
+[tasks.install]
+run = "pip install --upgrade pip && pip install -r requirements.txt"
+description = "Instala dependências do projeto"
+
+[tasks.freeze]
+run = "pip freeze > requirements.txt"
+description = "Atualiza requirements.txt"
+
+[tasks.jupyter]
+run = "jupyter lab"
+description = "Inicia Jupyter Lab"
+
+[tasks.clean]
+run = "find . -type d -name '__pycache__' -exec rm -rf {} + && find . -type f -name '*.pyc' -delete"
+description = "Remove arquivos Python temporários"
